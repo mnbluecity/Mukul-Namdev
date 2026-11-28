@@ -1,0 +1,5 @@
+# Mukul Namdev Portfolio - Robots.txt
+User-agent: *
+Disallow: /admin.html
+Disallow: /admin
+Allow: /

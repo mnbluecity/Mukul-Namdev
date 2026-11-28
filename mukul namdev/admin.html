@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Center — Mukul Namdev Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23090B10'/><rect x='4' y='4' width='92' height='92' rx='20' fill='none' stroke='%23FF7A18' stroke-width='4'/><text x='50' y='63' font-family='sans-serif' font-size='42' font-weight='800' fill='%23FF7A18' text-anchor='middle'>MN</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <div class="brand-monogram">MN</div>
+        <div class="brand-info">
+          <span class="brand-title">Mukul Namdev</span>
+          <span class="brand-sub">CONTROL CENTER v2.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-tab-btn active" data-tab="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="media">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Visuals & CV</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Profile & Hero</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="expertise">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>Expertise Cards</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="stats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+          <span>Stats Strip Bar</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="projects">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span>Projects</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="skills">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Skills & Tools</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="blogs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Blog Articles</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="reviews">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <span>Customer Reviews (<span id="reviewsCountBadge">0</span>)</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="messages">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>Inbox (<span id="inboxCount">0</span>)</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="security">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Security & Pass</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="backup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Backup & Export</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn btn-outline-cyan btn-sm btn-block" style="margin-bottom: 0.6rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span>View Live Site</span>
+        </a>
+        <button class="btn btn-outline-danger btn-sm btn-block" id="adminLogoutBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Lock / Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="topbar-status">
+            <span class="status-dot"></span>
+            <span class="status-label">DATA STORE CONNECTED</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" id="saveAllTopBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast Notification Container -->
+      <div class="admin-toast" id="adminToast"></div>
+
+      <!-- Tab Content Panels -->
+      <div class="admin-content-area">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section class="tab-panel active" id="tab-dashboard">
+          <div class="panel-header">
+            <h2 class="panel-title">System Overview</h2>
+            <p class="panel-desc">Real-time telemetry and management controls for Mukul Namdev's AI Portfolio.</p>
+          </div>
+
+          <!-- Quick Metrics Grid -->
+          <div class="dashboard-stats-grid">
+            <div class="dash-stat-card">
+              <div class="dash-stat-top">
+                <span class="dash-stat-lbl">Featured Projects</span>
+                <span class="dash-stat-icon icon-orange">🚀</span>
+              </div>
+              <div class="dash-stat-val" id="statProjectsCount">3</div>
+              <span class="dash-stat-sub">Active Architecture Cases</span>
+            </div>
+
+            <div class="dash-stat-card">
+              <div class="dash-stat-top">
+                <span class="dash-stat-lbl">Registered Skills</span>
+                <span class="dash-stat-icon icon-cyan">⚡</span>
+              </div>
+              <div class="dash-stat-val" id="statSkillsCount">10</div>
+              <span class="dash-stat-sub">LLM & Code Frameworks</span>
+            </div>
+
+            <div class="dash-stat-card">
+              <div class="dash-stat-top">
+                <span class="dash-stat-lbl">Articles Published</span>
+                <span class="dash-stat-icon icon-purple">✍️</span>
+              </div>
+              <div class="dash-stat-val" id="statBlogsCount">3</div>
+              <span class="dash-stat-sub">Technical Field Notes</span>
+            </div>
+
+            <div class="dash-stat-card">
+              <div class="dash-stat-top">
+                <span class="dash-stat-lbl">Inquiries Received</span>
+                <span class="dash-stat-icon icon-green">📩</span>
+              </div>
+              <div class="dash-stat-val" id="statMessagesCount">0</div>
+              <span class="dash-stat-sub">From Contact Form</span>
+            </div>
+          </div>
+
+          <!-- Quick Jump Cards -->
+          <div class="quick-jump-grid">
+            <div class="card quick-card">
+              <h4>Quick Bio & Tagline Edit</h4>
+              <p>Update your headline, location, and social URLs across the entire portfolio in one click.</p>
+              <button class="btn btn-secondary btn-sm" onclick="switchTab('profile')">Edit Profile &rarr;</button>
+            </div>
+            <div class="card quick-card">
+              <h4>Visual Assets & CV</h4>
+              <p>Upload new profile images for Hero & About sections or update your downloadable resume.</p>
+              <button class="btn btn-secondary btn-sm" onclick="switchTab('media')">Manage Media &rarr;</button>
+            </div>
+            <div class="card quick-card">
+              <h4>Review Contact Submissions</h4>
+              <p>View messages and consulting requests submitted through your website contact form.</p>
+              <button class="btn btn-secondary btn-sm" onclick="switchTab('messages')">Open Inbox &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: VISUAL ASSETS & CV ==================== -->
+        <section class="tab-panel" id="tab-media">
+          <div class="panel-header">
+            <h2 class="panel-title">Visual Assets & CV Management</h2>
+            <p class="panel-desc">Directly upload new photos for Hero & About sections, and manage your downloadable resume.</p>
+          </div>
+
+          <div class="form-grid-2">
+            <!-- Hero Photo Card -->
+            <div class="form-section-card">
+              <h3 class="form-section-title">1. Hero Profile Photograph</h3>
+              <p class="form-help-text">Displays in the hero section alongside ChatGPT & Claude badges.</p>
+              
+              <div class="media-preview-box">
+                <img id="heroPhotoPreview" src="assets/images/mukul-namdev.jpg" alt="Hero Preview">
+              </div>
+
+              <div class="admin-form-group">
+                <label>Upload New Hero Photo (PNG, JPG, WebP)</label>
+                <input type="file" id="heroPhotoFileInput" accept="image/*" class="admin-input file-input">
+              </div>
+
+              <div class="admin-form-group">
+                <label>Or Enter Direct Image URL / Path</label>
+                <input type="text" id="heroPhotoUrlInput" class="admin-input" placeholder="assets/images/mukul-namdev.jpg">
+              </div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="saveHeroPhotoBtn">Save Hero Photo</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="resetHeroPhotoBtn">Revert Default</button>
+              </div>
+            </div>
+
+            <!-- About Photo Card -->
+            <div class="form-section-card">
+              <h3 class="form-section-title">2. About Section Photograph</h3>
+              <p class="form-help-text">Displays in the about section portrait box with the quote tag.</p>
+              
+              <div class="media-preview-box">
+                <img id="aboutPhotoPreview" src="assets/images/mukul-namdev.jpg" alt="About Preview">
+              </div>
+
+              <div class="admin-form-group">
+                <label>Upload New About Photo (PNG, JPG, WebP)</label>
+                <input type="file" id="aboutPhotoFileInput" accept="image/*" class="admin-input file-input">
+              </div>
+
+              <div class="admin-form-group">
+                <label>Or Enter Direct Image URL / Path</label>
+                <input type="text" id="aboutPhotoUrlInput" class="admin-input" placeholder="assets/images/mukul-namdev.jpg">
+              </div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="saveAboutPhotoBtn">Save About Photo</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="resetAboutPhotoBtn">Revert Default</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CV / Resume Card -->
+          <div class="form-section-card" style="margin-top: 1.5rem;">
+            <h3 class="form-section-title">3. Curriculum Vitae (CV / Resume) Management</h3>
+            <p class="form-help-text">Directly controls the "Download CV" button next to Hire Me in the header and mobile drawer.</p>
+
+            <div class="form-grid-2">
+              <div class="admin-form-group">
+                <label>Upload New CV File (.doc, .docx, .pdf)</label>
+                <input type="file" id="cvFileInput" accept=".pdf,.doc,.docx" class="admin-input file-input">
+              </div>
+
+              <div class="admin-form-group">
+                <label>Download Filename (Provided to visitors)</label>
+                <input type="text" id="cvFilenameInput" class="admin-input" placeholder="Mukul-Namdev-CV.doc">
+              </div>
+            </div>
+
+            <div class="admin-form-group">
+              <label>Direct Document URL / Path</label>
+              <input type="text" id="cvUrlInput" class="admin-input" placeholder="assets/docs/mukul-namdev-cv.doc">
+            </div>
+
+            <div class="cv-status-box">
+              <span class="status-indicator indicator-green"></span>
+              <span>Active File: <strong id="currentCvDisplay">assets/docs/mukul-namdev-cv.doc</strong></span>
+              <a href="assets/docs/mukul-namdev-cv.doc" target="_blank" class="btn btn-secondary btn-sm" id="testDownloadCvBtn" download="Mukul-Namdev-CV.doc" style="margin-left: auto;">
+                📥 Test Download
+              </a>
+            </div>
+
+            <div style="margin-top: 1.25rem; display: flex; gap: 1rem;">
+              <button type="button" class="btn btn-primary" id="saveCvBtn">Save CV Configuration</button>
+              <button type="button" class="btn btn-secondary" id="resetCvBtn">Restore Default Mukul CV</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: PROFILE & HERO ==================== -->
+        <section class="tab-panel" id="tab-profile">
+          <div class="panel-header">
+            <h2 class="panel-title">Profile & Hero Configuration</h2>
+            <p class="panel-desc">Modify personal identity, hero headlines, metrics, and social profiles.</p>
+          </div>
+
+          <form id="profileForm" class="admin-form">
+            <div class="form-section-card">
+              <h3 class="form-section-title">Identity & Hero Text</h3>
+              <div class="form-grid-2">
+                <div class="admin-form-group">
+                  <label>Full Name</label>
+                  <input type="text" id="profName" class="admin-input" required>
+                </div>
+                <div class="admin-form-group">
+                  <label>Professional Role / Headline</label>
+                  <input type="text" id="profHeadline" class="admin-input" required>
+                </div>
+              </div>
+
+              <div class="admin-form-group">
+                <label>Availability Badge (Pill in Hero)</label>
+                <input type="text" id="profBadge" class="admin-input" required>
+              </div>
+
+              <div class="admin-form-group">
+                <label>Hero Subtitle</label>
+                <input type="text" id="profSubtitle" class="admin-input" required>
+              </div>
+
+              <div class="admin-form-group">
+                <label>Hero Introduction Paragraph</label>
+                <textarea id="profIntro" class="admin-input admin-textarea" rows="3" required></textarea>
+              </div>
+            </div>
+
+            <div class="form-section-card">
+              <h3 class="form-section-title">About Section Story</h3>
+              <div class="admin-form-group">
+                <label>About Lead Sentence</label>
+                <input type="text" id="profAboutLead" class="admin-input" required>
+              </div>
+              <div class="admin-form-group">
+                <label>Journey Paragraph 1</label>
+                <textarea id="profStory1" class="admin-input admin-textarea" rows="3" required></textarea>
+              </div>
+              <div class="admin-form-group">
+                <label>Journey Paragraph 2</label>
+                <textarea id="profStory2" class="admin-input admin-textarea" rows="3" required></textarea>
+              </div>
+              <div class="admin-form-group">
+                <label>Pull Quote</label>
+                <input type="text" id="profQuote" class="admin-input" required>
+              </div>
+            </div>
+
+            <div class="form-section-card">
+              <h3 class="form-section-title">Contact Information & Links</h3>
+              <div class="form-grid-2">
+                <div class="admin-form-group">
+                  <label>Direct Email</label>
+                  <input type="email" id="profEmail" class="admin-input" required>
+                </div>
+                <div class="admin-form-group">
+                  <label>WhatsApp / Phone Number</label>
+                  <input type="text" id="profPhone" class="admin-input" placeholder="+91 95090 11612">
+                </div>
+                <div class="admin-form-group">
+                  <label>Location</label>
+                  <input type="text" id="profLocation" class="admin-input" required>
+                </div>
+                <div class="admin-form-group">
+                  <label>Availability Status</label>
+                  <input type="text" id="profAvailability" class="admin-input" required>
+                </div>
+                <div class="admin-form-group">
+                  <label>Response Time Commitment</label>
+                  <input type="text" id="profResponseTime" class="admin-input" required>
+                </div>
+              </div>
+
+              <h4 class="form-sub-title">Social & Messaging Links</h4>
+              <div class="form-grid-2">
+                <div class="admin-form-group">
+                  <label>WhatsApp Chat URL</label>
+                  <input type="url" id="profWhatsapp" class="admin-input" placeholder="https://wa.me/919509011612">
+                </div>
+                <div class="admin-form-group">
+                  <label>Instagram URL</label>
+                  <input type="url" id="profInstagram" class="admin-input" placeholder="https://instagram.com/yourhandle">
+                </div>
+                <div class="admin-form-group">
+                  <label>GitHub URL</label>
+                  <input type="url" id="profGithub" class="admin-input">
+                </div>
+                <div class="admin-form-group">
+                  <label>LinkedIn URL</label>
+                  <input type="url" id="profLinkedin" class="admin-input">
+                </div>
+                <div class="admin-form-group">
+                  <label>YouTube URL</label>
+                  <input type="url" id="profYoutube" class="admin-input">
+                </div>
+                <div class="admin-form-group">
+                  <label>X / Twitter URL</label>
+                  <input type="url" id="profTwitter" class="admin-input">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Profile Settings</button>
+          </form>
+        </section>
+
+        <!-- ==================== TAB 3: EXPERTISE CARDS ==================== -->
+        <section class="tab-panel" id="tab-expertise">
+          <div class="panel-header">
+            <h2 class="panel-title">Expertise Cards Manager</h2>
+            <p class="panel-desc">Customize the 4 core capability cards shown on the homepage.</p>
+          </div>
+
+          <div id="expertiseEditorList" class="cards-editor-container">
+            <!-- Dynamically populated -->
+          </div>
+
+          <button class="btn btn-primary" id="saveExpertiseBtn" style="margin-top: 1.5rem;">Save Expertise Cards</button>
+        </section>
+
+        <!-- ==================== TAB: STATS STRIP BAR ==================== -->
+        <section class="tab-panel" id="tab-stats">
+          <div class="panel-header">
+            <h2 class="panel-title">Stats Strip Bar Configuration (Image 3 Style)</h2>
+            <p class="panel-desc">Customize the 4 horizontal metric cards displayed on the portfolio.</p>
+          </div>
+
+          <div id="statsBarEditorContainer" class="form-grid-2">
+            <!-- Dynamically populated 4 stats items -->
+          </div>
+
+          <button class="btn btn-primary" id="saveStatsBarBtn" style="margin-top: 1.5rem;">Save Stats Strip</button>
+        </section>
+
+        <!-- ==================== TAB 4: PROJECTS ==================== -->
+        <section class="tab-panel" id="tab-projects">
+          <div class="panel-header flex-header">
+            <div>
+              <h2 class="panel-title">Projects Showcase</h2>
+              <p class="panel-desc">Direct project links with image thumbnails (Image 1 Style). Clean, fast & no modal clutter.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAddProjectModal()">+ Add New Project</button>
+          </div>
+
+          <div class="projects-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Thumbnail</th>
+                  <th>Project Title</th>
+                  <th>Tech Stack / Subtitle</th>
+                  <th>Direct Live URL</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: SKILLS ==================== -->
+        <section class="tab-panel" id="tab-skills">
+          <div class="panel-header flex-header">
+            <div>
+              <h2 class="panel-title">Skills & AI Tools Ecosystem</h2>
+              <p class="panel-desc">Manage skills, proficiency levels, categories, and tags.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAddSkillModal()">+ Add New Skill</button>
+          </div>
+
+          <div class="skills-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Skill / Tool Name</th>
+                  <th>Category</th>
+                  <th>Proficiency Level</th>
+                  <th>Tags</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="skillsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 6: BLOG ARTICLES ==================== -->
+        <section class="tab-panel" id="tab-blogs">
+          <div class="panel-header flex-header">
+            <div>
+              <h2 class="panel-title">Articles & Technical Insights</h2>
+              <p class="panel-desc">Publish and edit in-depth prompt architecture field notes.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAddBlogModal()">+ Write New Article</button>
+          </div>
+
+          <div class="blogs-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Article Title</th>
+                  <th>Badge</th>
+                  <th>Date & Read Time</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="blogsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== TAB: CUSTOMER REVIEWS ==================== -->
+        <section class="tab-panel" id="tab-reviews">
+          <div class="panel-header flex-header">
+            <div>
+              <h2 class="panel-title">Customer Reviews & Feedback</h2>
+              <p class="panel-desc">Manage customer reviews submitted live directly through your website.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="clearAllReviewsBtn">Clear All Reviews</button>
+          </div>
+
+          <div class="messages-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Client Name</th>
+                  <th>Designation / Role</th>
+                  <th>Rating</th>
+                  <th>Date</th>
+                  <th>Review Message</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="reviewsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 7: INBOX ==================== -->
+        <section class="tab-panel" id="tab-messages">
+          <div class="panel-header flex-header">
+            <div>
+              <h2 class="panel-title">Contact Form Messages</h2>
+              <p class="panel-desc">Inquiries sent by visitors via the portfolio contact form.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="clearAllMessagesBtn">Clear All Messages</button>
+          </div>
+
+          <div class="messages-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Sender</th>
+                  <th>Email</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Message Preview</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="messagesTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 8: SECURITY & ACCESS ==================== -->
+        <section class="tab-panel" id="tab-security">
+          <div class="panel-header">
+            <h2 class="panel-title">Security & Credentials Management</h2>
+            <p class="panel-desc">Protect your control center by changing your administrator username and password.</p>
+          </div>
+
+          <div class="form-section-card" style="max-width: 650px;">
+            <h3 class="form-section-title">Change Login Credentials</h3>
+            <p class="form-help-text">Set a new username or password. You will need to use these next time you log in.</p>
+
+            <form id="securityForm" class="admin-form">
+              <div class="admin-form-group">
+                <label>Current Username</label>
+                <input type="text" id="secCurrentUsername" class="admin-input" readonly style="opacity: 0.8; background: rgba(255,255,255,0.03);">
+              </div>
+
+              <div class="admin-form-group">
+                <label>New Username *</label>
+                <input type="text" id="secNewUsername" class="admin-input" placeholder="e.g. mukul" required autocomplete="username">
+              </div>
+
+              <div class="admin-form-group">
+                <label>Current Password * (Verification)</label>
+                <input type="password" id="secCurrentPass" class="admin-input" placeholder="Enter current password to authorize changes" required autocomplete="current-password">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="admin-form-group">
+                  <label>New Password *</label>
+                  <input type="password" id="secNewPass" class="admin-input" placeholder="Min 6 characters" minlength="6" required autocomplete="new-password">
+                </div>
+
+                <div class="admin-form-group">
+                  <label>Confirm New Password *</label>
+                  <input type="password" id="secConfirmPass" class="admin-input" placeholder="Re-enter new password" minlength="6" required autocomplete="new-password">
+                </div>
+              </div>
+
+              <div class="auth-hint" style="margin-top: 0.5rem; margin-bottom: 1.25rem;">
+                <span class="auth-hint-tag">Notice:</span> Stored safely in persistent browser storage with automatic session authentication.
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="saveSecurityBtn">Update Credentials</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 9: BACKUP & RESTORE ==================== -->
+        <section class="tab-panel" id="tab-backup">
+          <div class="panel-header">
+            <h2 class="panel-title">Backup, Export & Restore</h2>
+            <p class="panel-desc">Safeguard your portfolio data, export JSON backup files, or reset to original settings.</p>
+          </div>
+
+          <div class="backup-grid">
+            <div class="card backup-card">
+              <div class="backup-icon">📥</div>
+              <h3>Export Backup</h3>
+              <p>Download your complete portfolio configuration as a standalone JSON file that you can store safely.</p>
+              <button class="btn btn-primary btn-sm" id="exportDataBtn">Download JSON File</button>
+            </div>
+
+            <div class="card backup-card">
+              <div class="backup-icon">📤</div>
+              <h3>Import Backup</h3>
+              <p>Upload a previously exported JSON backup file to instantly restore all portfolio sections.</p>
+              <input type="file" id="importFileInput" accept=".json" style="display: none;">
+              <button class="btn btn-secondary btn-sm" id="importDataBtn">Upload JSON File</button>
+            </div>
+
+            <div class="card backup-card border-danger">
+              <div class="backup-icon">🔄</div>
+              <h3>Factory Reset</h3>
+              <p>Reset all portfolio data back to Mukul Namdev's default configuration. (Cannot be undone without a backup file).</p>
+              <button class="btn btn-danger btn-sm" id="resetDefaultsBtn">Reset All to Defaults</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== EDIT ITEM MODAL DIALOG ==================== -->
+  <div class="admin-modal-overlay" id="itemModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="admin-modal-dialog">
+      <div class="admin-modal-header">
+        <h3 id="modalTitle">Edit Item</h3>
+        <button class="admin-modal-close" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="admin-modal-body" id="modalBody">
+        <!-- Injected dynamically based on item type -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTHENTICATION LOGIN GATE OVERLAY ==================== -->
+  <div class="admin-auth-overlay" id="adminAuthOverlay" role="dialog" aria-modal="true">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-monogram">MN</div>
+        <h2 class="auth-title">AI Control Center Login</h2>
+        <p class="auth-desc">Secured Administration for Mukul Namdev's Portfolio</p>
+      </div>
+
+      <form id="adminLoginForm" class="admin-form" novalidate>
+        <div class="admin-form-group">
+          <label for="loginUsername">Admin Username</label>
+          <input type="text" id="loginUsername" class="admin-input" placeholder="e.g. mukul" required autocomplete="username">
+        </div>
+
+        <div class="admin-form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="admin-input" placeholder="••••••••••••" required autocomplete="current-password">
+        </div>
+
+        <div class="auth-error-msg" id="loginErrorMsg" role="alert" style="display: none;"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+          <span>Authenticate & Unlock</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared Data Store API -->
+  <script src="assets/js/data-store.js"></script>
+  <!-- Admin Controller -->
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
